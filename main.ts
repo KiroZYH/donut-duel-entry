@@ -13,5 +13,19 @@ Glaze A (vanilla): whisk 200g icing sugar, 3 tbsp milk, 1/2 tsp vanilla; dip war
 Glaze B (cinnamon): toss warm donuts in 150g sugar + 2 tsp cinnamon.
 Tips: 1) Hold oil at 175C - cooler oil soaks in and turns donuts greasy. 2) Never skip the second proof; under-proofed rings sink and fry dense. 3) Add butter last and knead fully - strong flour needs developed gluten for a soft, lofty crumb.`;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe + "\n", "utf8");
+const outputDir = "/output";
+const outputPath = outputDir + "/entry.txt";
+const entryText = recipe + "\n";
+
+// Sanity checks: the recipe must stay plain ASCII and within the size cap.
+const isAscii = [...recipe].every((ch) => ch.charCodeAt(0) < 128);
+if (!isAscii) {
+  throw new Error("recipe must be ASCII only");
+}
+if (recipe.length > 1000) {
+  throw new Error("recipe exceeds 1000 characters");
+}
+
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(outputPath, entryText, "utf8");
+console.log(`wrote ${entryText.length} characters to ${outputPath}`);
